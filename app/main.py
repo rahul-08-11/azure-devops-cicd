@@ -13,7 +13,7 @@ def health_check():
 def get_info():
     return jsonify({
         'app': 'Azure DevOps Demo',
-        'environment': os.getenv('ENVIRONMENT', 'local')
+        'environment': os.getenv('ENVIRONMENT', 'Local')
     })
 
 @app.route('/api/greet', methods=['GET'])
