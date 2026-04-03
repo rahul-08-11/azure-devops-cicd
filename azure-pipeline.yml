@@ -24,8 +24,9 @@ stages:
           # Step 1: Run unit tests BEFORE building the image
           # Fail fast — no point building a broken app
           - script: |
+              python3 -m venv venv && source venv/bin/activate
               pip install -r app/requirements.txt
-              python -m pytest tests/ -v --tb=short
+              python3 -m pytest tests/ -v --tb=short
             displayName: 'Run pytest unit tests'
       # Step 2: Login to ACR
           - task: Docker@2
