@@ -1,5 +1,3 @@
-from aiohttp import request
-
 from flask import Flask, jsonify
 import os
  
