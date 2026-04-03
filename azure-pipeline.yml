@@ -32,7 +32,7 @@ stages:
             displayName: 'Login to ACR'
             inputs:
               command: login
-              containerRegistry: 'azure-connection'
+              containerRegistry: 'azure_connection'
  
           # Step 3: Build the Docker image
           # Tag with both build ID (immutable) and 'latest' (mutable pointer)
