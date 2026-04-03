@@ -1,3 +1,5 @@
+from aiohttp import request
+
 from flask import Flask, jsonify
 import os
  
@@ -13,6 +15,11 @@ def get_info():
         'app': 'Azure DevOps Demo',
         'environment': os.getenv('ENVIRONMENT', 'local')
     })
- 
+
+@app.route('/api/greet', methods=['GET'])
+def greet():
+    name = request.args.get('name', 'World')  
+    return jsonify({'message': f'Hello, {name}!'})
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
