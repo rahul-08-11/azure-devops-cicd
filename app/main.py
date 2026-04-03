@@ -1,0 +1,18 @@
+from flask import Flask, jsonify
+import os
+ 
+app = Flask(__name__)
+ 
+@app.route('/health', methods=['GET'])
+def health_check():
+    return jsonify({'status': 'healthy', 'version': os.getenv('APP_VERSION', '1.0.0')})
+ 
+@app.route('/api/info', methods=['GET'])
+def get_info():
+    return jsonify({
+        'app': 'Azure DevOps Demo',
+        'environment': os.getenv('ENVIRONMENT', 'local')
+    })
+ 
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=8000)
