@@ -20,4 +20,4 @@ def test_info_endpoint(client):
 def test_greet_endpoint(client):
     response = client.get('/api/greet?name=Alice')
     assert response.status_code == 200
-    assert response.json['message'] == 'Hello, Alice!'
+    assert response.json['message'] == 'Hello, Alice!' 
