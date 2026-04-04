@@ -3,13 +3,13 @@ trigger:
     include:
       - dev
       - main
- 
+
 variables:
   imageRepository: 'app'
   containerRegistry: 'pythonappregistry001.azurecr.io'
   dockerfilePath: 'Dockerfile'
   tag: '$(Build.BuildId)'
- 
+
 stages:
   # ─── STAGE 1: BUILD AND TEST ─────────────────────────────────
   - stage: Build
@@ -20,23 +20,18 @@ stages:
         pool:
           name: 'Default'
         steps:
- 
-          # Step 1: Run unit tests BEFORE building the image
-          # Fail fast — no point building a broken app
           - script: |
               python3 -m venv venv && source venv/bin/activate
               pip install -r app/requirements.txt
               python3 -m pytest tests/ -v --tb=short
             displayName: 'Run pytest unit tests'
-      # Step 2: Login to ACR
+
           - task: Docker@2
             displayName: 'Login to ACR'
             inputs:
               command: login
               containerRegistry: 'acr_connection'
- 
-          # Step 3: Build the Docker image
-          # Tag with both build ID (immutable) and 'latest' (mutable pointer)
+
           - task: Docker@2
             displayName: 'Build Docker image'
             inputs:
@@ -46,8 +41,7 @@ stages:
               tags: |
                 $(tag)
                 latest
- 
-          # Step 4: Push image to ACR
+
           - task: Docker@2
             displayName: 'Push image to ACR'
             inputs:
@@ -56,3 +50,22 @@ stages:
               tags: |
                 $(tag)
                 latest
+
+  # ─── STAGE 2: DEPLOY TO App Service ──────────────────────────
+  - stage: Deploy
+    displayName: 'Deploy to Azure Web App'
+    dependsOn: Build
+    # ✅ Only runs when the trigger branch is main
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: Deploy
+        displayName: 'Deploy container to Web App'
+        pool:
+          name: 'Default'
+        steps:
+          - task: AzureWebAppContainer@1
+            displayName: 'Deploy to Azure Web App'
+            inputs:
+              azureSubscription: 'azure_connection'
+              appName: 'expirementapp'
+              containers: '$(containerRegistry)/$(imageRepository):$(tag)'
