@@ -30,7 +30,7 @@ stages:
             displayName: 'Login to ACR'
             inputs:
               command: login
-              containerRegistry: 'acr_connection'
+              containerRegistry: 'acr_connection_1'
 
           - task: Docker@2
             displayName: 'Build Docker image'
@@ -55,7 +55,6 @@ stages:
   - stage: Deploy
     displayName: 'Deploy to Azure Web App'
     dependsOn: Build
-    # ✅ Only runs when the trigger branch is main
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
     jobs:
       - job: Deploy
@@ -63,6 +62,20 @@ stages:
         pool:
           name: 'Default'
         steps:
+          - task: AzureAppServiceSettings@1
+            displayName: 'Set WEBSITES_PORT'
+            inputs:
+              azureSubscription: 'azure_connection'
+              appName: 'expirementapp'
+              appSettings: |
+                [
+                  {
+                    "name": "WEBSITES_PORT",
+                    "value": "8000",
+                    "slotSetting": false
+                  }
+                ]
+
           - task: AzureWebAppContainer@1
             displayName: 'Deploy to Azure Web App'
             inputs:
