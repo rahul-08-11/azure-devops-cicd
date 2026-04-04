@@ -66,7 +66,7 @@ stages:
             displayName: 'Set WEBSITES_PORT'
             inputs:
               azureSubscription: 'azure_connection'
-              appName: 'expirementapp'
+              appName: 'mypythonapp010'
               appSettings: |
                 [
                   {
@@ -80,5 +80,5 @@ stages:
             displayName: 'Deploy to Azure Web App'
             inputs:
               azureSubscription: 'azure_connection'
-              appName: 'expirementapp'
+              appName: 'mypythonapp010'
               containers: '$(containerRegistry)/$(imageRepository):$(tag)'
