@@ -82,3 +82,21 @@ stages:
               azureSubscription: 'azure_connection'
               appName: 'mypythonapp010'
               containers: '$(containerRegistry)/$(imageRepository):$(tag)'
+
+                    # ─── ENABLE MANAGED IDENTITY FOR ACR PULL ─────────────────────
+          - task: AzureCLI@2
+            displayName: 'Enable Managed Identity ACR Pull'
+            inputs:
+              azureSubscription: 'azure_connection'
+              scriptType: 'bash'
+              inlineScript: |
+                echo "Setting acrUseManagedIdentityCreds = true ..."
+                az webapp config set \
+                  --name mypythonapp010 \
+                  --resource-group PythonApp \
+                  --generic-configurations '{"acrUseManagedIdentityCreds": true}'
+
+                echo "Restarting Web App ..."
+                az webapp restart \
+                  --name mypythonapp010 \
+                  --resource-group PythonApp
