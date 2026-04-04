@@ -36,7 +36,7 @@ stages:
             displayName: 'Build Docker image'
             inputs:
               command: build
-              repository: '$(containerRegistry)/$(imageRepository)'
+              repository: '$(imageRepository)'
               dockerfile: '$(dockerfilePath)'
               tags: |
                 $(tag)
@@ -46,7 +46,7 @@ stages:
             displayName: 'Push image to ACR'
             inputs:
               command: push
-              repository: '$(containerRegistry)/$(imageRepository)'
+              repository: '$(imageRepository)'
               tags: |
                 $(tag)
                 latest
@@ -66,7 +66,7 @@ stages:
             displayName: 'Set WEBSITES_PORT'
             inputs:
               azureSubscription: 'azure_connection'
-              appName: 'mypythonapp010'
+              appName: 'expirementapp'
               appSettings: |
                 [
                   {
@@ -80,23 +80,5 @@ stages:
             displayName: 'Deploy to Azure Web App'
             inputs:
               azureSubscription: 'azure_connection'
-              appName: 'mypythonapp010'
+              appName: 'expirementapp'
               containers: '$(containerRegistry)/$(imageRepository):$(tag)'
-
-                    # ─── ENABLE MANAGED IDENTITY FOR ACR PULL ─────────────────────
-          - task: AzureCLI@2
-            displayName: 'Enable Managed Identity ACR Pull'
-            inputs:
-              azureSubscription: 'azure_connection'
-              scriptType: 'bash'
-              inlineScript: |
-                echo "Setting acrUseManagedIdentityCreds = true ..."
-                az webapp config set \
-                  --name mypythonapp010 \
-                  --resource-group PythonApp \
-                  --generic-configurations '{"acrUseManagedIdentityCreds": true}'
-
-                echo "Restarting Web App ..."
-                az webapp restart \
-                  --name mypythonapp010 \
-                  --resource-group PythonApp
