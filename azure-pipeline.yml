@@ -6,7 +6,7 @@ trigger:
 
 variables:
   imageRepository: 'app'
-  containerRegistry: 'pythonappregistry001.azurecr.io'
+  containerRegistry: 'mycompanygistry.azurecr.io'
   dockerfilePath: 'Dockerfile'
   tag: '$(Build.BuildId)'
 
