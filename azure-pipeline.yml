@@ -1,0 +1,71 @@
+trigger:
+  branches:
+    include:
+      - dev
+      - main
+
+variables:
+  imageRepository: 'app'
+  containerRegistry: 'pythonappregistry001.azurecr.io'
+  dockerfilePath: 'Dockerfile'
+  tag: '$(Build.BuildId)'
+
+stages:
+  # ─── STAGE 1: BUILD AND TEST ─────────────────────────────────
+  - stage: Build
+    displayName: 'Build and Test'
+    jobs:
+      - job: BuildAndTest
+        displayName: 'Build, test, and push image'
+        pool:
+          name: 'Default'
+        steps:
+          - script: |
+              python3 -m venv venv && source venv/bin/activate
+              pip install -r app/requirements.txt
+              python3 -m pytest tests/ -v --tb=short
+            displayName: 'Run pytest unit tests'
+
+          - task: Docker@2
+            displayName: 'Login to ACR'
+            inputs:
+              command: login
+              containerRegistry: 'acr_connection'
+
+          - task: Docker@2
+            displayName: 'Build Docker image'
+            inputs:
+              command: build
+              repository: '$(containerRegistry)/$(imageRepository)'
+              dockerfile: '$(dockerfilePath)'
+              tags: |
+                $(tag)
+                latest
+
+          - task: Docker@2
+            displayName: 'Push image to ACR'
+            inputs:
+              command: push
+              repository: '$(containerRegistry)/$(imageRepository)'
+              tags: |
+                $(tag)
+                latest
+
+  # ─── STAGE 2: DEPLOY TO App Service ──────────────────────────
+  - stage: Deploy
+    displayName: 'Deploy to Azure Web App'
+    dependsOn: Build
+    # ✅ Only runs when the trigger branch is main
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: Deploy
+        displayName: 'Deploy container to Web App'
+        pool:
+          name: 'Default'
+        steps:
+          - task: AzureWebAppContainer@1
+            displayName: 'Deploy to Azure Web App'
+            inputs:
+              azureSubscription: 'azure_connection'
+              appName: 'expirementapp'
+              containers: '$(containerRegistry)/$(imageRepository):$(tag)'
