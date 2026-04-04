@@ -62,23 +62,9 @@ stages:
         pool:
           name: 'Default'
         steps:
-          - task: AzureAppServiceSettings@1
-            displayName: 'Set WEBSITES_PORT'
-            inputs:
-              azureSubscription: 'azure_connection'
-              appName: 'expirementapp'
-              appSettings: |
-                [
-                  {
-                    "name": "WEBSITES_PORT",
-                    "value": "8000",
-                    "slotSetting": false
-                  }
-                ]
-
           - task: AzureWebAppContainer@1
             displayName: 'Deploy to Azure Web App'
             inputs:
               azureSubscription: 'azure_connection'
-              appName: 'expirementapp'
+              appName: 'mypythonapp010'
               containers: '$(containerRegistry)/$(imageRepository):$(tag)'
