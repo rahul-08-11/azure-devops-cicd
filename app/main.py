@@ -17,7 +17,7 @@ def get_info():
 @app.route('/api/greet', methods=['GET'])
 def greet():
     name = request.args.get('name', 'World')  
-    return jsonify({'message': f'Hello, {name}!'})
+    return jsonify({'message': f'Hello, {name}! This is a simple greeting endpoint.' })
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
