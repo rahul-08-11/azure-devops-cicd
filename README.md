@@ -432,6 +432,4 @@ trigger:
 
 ---
 
-## 📄 License
-
-This project is open source and available as a reference for anyone looking to implement a zero downtime CI/CD pipeline on Azure.
+Thank you for reading! Please don't forget to [star](https://github.com/rahul-08-11/azure-devops-cicd/)!
