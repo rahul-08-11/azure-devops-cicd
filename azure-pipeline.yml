@@ -3,6 +3,12 @@ trigger:
     include:
       - dev
       - main
+  paths:
+    exclude:
+      - README.md
+      - docs/**
+      - '*.md'
+      - .gitignore
 
 variables:
   imageRepository: 'app'
