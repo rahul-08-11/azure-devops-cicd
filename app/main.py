@@ -23,9 +23,9 @@ def greet():
 def version():
     environment = os.environ.get('ENVIRONMENT', 'Unknown')
     return jsonify({
-        'version': '1.0.0',
+        'version': '2.0.0',
         'environment': environment,
-        'released_at': '2025-04-05 13:00:00'
+        'released_at': '2025-04-05 13:50:00'
     })
 
 if __name__ == '__main__':
