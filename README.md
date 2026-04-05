@@ -28,7 +28,8 @@ A production-grade CI/CD pipeline that automatically builds, tests, and deploys 
 
 > A short video below demonstrates the slot swap in action. Continuous requests are made to the production URL and the response updates instantly to reflect the new deployment — **with no errors, no interruptions, and no downtime**.
 
-<!-- Add your video link or embed here -->
+<video src="https://github.com/user-attachments/assets/87dec888-95f3-4814-874b-c449b35ea9c6" controls width="100%"></video>
+
 
 ---
 
