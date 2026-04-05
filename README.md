@@ -30,7 +30,7 @@ A production-grade CI/CD pipeline that automatically builds, tests, and deploys 
 
 <video src="https://github.com/user-attachments/assets/87dec888-95f3-4814-874b-c449b35ea9c6" controls width="100%"></video>
 
-
+![azuredevops](https://github.com/user-attachments/assets/e81b9779-cc56-479b-a77c-6f869322b9e3)
 ---
 
 ## 📌 What Is This?
