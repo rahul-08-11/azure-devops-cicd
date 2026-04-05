@@ -11,12 +11,10 @@ variables:
   tag: '$(Build.BuildId)'
 
 stages:
-  # ─── STAGE 1: BUILD AND TEST ─────────────────────────────────
   - stage: Build
     displayName: 'Build and Test'
     jobs:
       - job: BuildAndTest
-        displayName: 'Build, test, and push image'
         pool:
           name: 'Default'
         steps:
@@ -33,38 +31,54 @@ stages:
               containerRegistry: 'acr_connection_1'
 
           - task: Docker@2
-            displayName: 'Build Docker image'
+            displayName: 'Build and Push Docker image'
             inputs:
-              command: build
+              command: buildAndPush
               repository: '$(imageRepository)'
               dockerfile: '$(dockerfilePath)'
+              containerRegistry: 'acr_connection_1'
               tags: |
                 $(tag)
                 latest
 
-          - task: Docker@2
-            displayName: 'Push image to ACR'
-            inputs:
-              command: push
-              repository: '$(imageRepository)'
-              tags: |
-                $(tag)
-                latest
-
-  # ─── STAGE 2: DEPLOY TO App Service ──────────────────────────
-  - stage: Deploy
-    displayName: 'Deploy to Azure Web App'
+  # ─── DEPLOY TO STAGING (dev branch) ──────────────────────────
+  - stage: DeployStaging
+    displayName: 'Deploy to Staging'
     dependsOn: Build
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/dev'))
     jobs:
-      - job: Deploy
-        displayName: 'Deploy container to Web App'
+      - job: DeployStaging
         pool:
           name: 'Default'
         steps:
           - task: AzureWebAppContainer@1
-            displayName: 'Deploy to Azure Web App'
+            displayName: 'Deploy to Staging Slot'
             inputs:
               azureSubscription: 'azure_connection'
               appName: 'mypythonapp010'
+              slotName: 'staging'
               containers: '$(containerRegistry)/$(imageRepository):$(tag)'
+
+  # ─── DEPLOY TO PRODUCTION (main branch) ──────────────────────
+  - stage: DeployProduction
+    displayName: 'Deploy to Production'
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployProd
+        displayName: 'Swap staging to production'
+        pool:
+          name: 'Default'
+        environment: 'production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureAppServiceManage@0
+                  displayName: 'Swap Staging to Production'
+                  inputs:
+                    azureSubscription: 'azure_connection'
+                    appName: 'mypythonapp010'
+                    resourceGroupName: 'PythonApp'
+                    sourceSlot: 'staging'
+                    swapWithProduction: true
