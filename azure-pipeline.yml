@@ -65,20 +65,16 @@ stages:
     dependsOn: Build
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
     jobs:
-      - deployment: DeployProd
+      - job: DeployProd
         displayName: 'Swap staging to production'
         pool:
           name: 'Default'
-        environment: 'production'
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - task: AzureAppServiceManage@0
-                  displayName: 'Swap Staging to Production'
-                  inputs:
-                    azureSubscription: 'azure_connection'
-                    appName: 'mypythonapp010'
-                    resourceGroupName: 'PythonApp'
-                    sourceSlot: 'staging'
-                    swapWithProduction: true
+        steps:
+          - task: AzureAppServiceManage@0
+            displayName: 'Swap Staging to Production'
+            inputs:
+              azureSubscription: 'azure_connection'
+              appName: 'mypythonapp010'
+              resourceGroupName: 'PythonApp'
+              sourceSlot: 'staging'
+              swapWithProduction: true
