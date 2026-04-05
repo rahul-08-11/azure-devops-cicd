@@ -22,8 +22,8 @@ def greet():
 @app.route('/api/version', methods=['GET'])
 def version():
     return jsonify({
-        'version': '2.0.0',
-        'released_at': '2025-04-05 13:50:00'
+        'version': '3.0.0',
+        'released_at': '2025-04-06 15:00:00'
     })
 
 if __name__ == '__main__':
