@@ -3,7 +3,7 @@
 A production-grade CI/CD pipeline that automatically builds, tests, and deploys a containerized Python web application to Azure App Service — with **zero downtime deployments** using deployment slot swapping and **no credentials stored anywhere** thanks to Azure Managed Identity.
 
 ---
-
+![azuredevops](https://github.com/user-attachments/assets/e81b9779-cc56-479b-a77c-6f869322b9e3)
 ## Table of Contents
 
 - [Demo](#-demo)
@@ -28,9 +28,9 @@ A production-grade CI/CD pipeline that automatically builds, tests, and deploys 
 
 > A short video below demonstrates the slot swap in action. Continuous requests are made to the production URL and the response updates instantly to reflect the new deployment — **with no errors, no interruptions, and no downtime**.
 
-<video src="https://github.com/user-attachments/assets/87dec888-95f3-4814-874b-c449b35ea9c6" controls width="100%"></video>
+[![Demo Video](thumbnail.png)](https://github.com/user-attachments/assets/87dec888-95f3-4814-874b-c449b35ea9c6)
 
-![azuredevops](https://github.com/user-attachments/assets/e81b9779-cc56-479b-a77c-6f869322b9e3)
+
 ---
 
 ## 📌 What Is This?
